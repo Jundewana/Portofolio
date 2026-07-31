@@ -45,6 +45,8 @@
 </head>
 
 <body>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
   <header>
     <nav class="navbar" data-aos="zoom-in">
       <div class="logo-title"  >
@@ -309,6 +311,15 @@
     
     <p>&copy; <span id="current-year">2026</span> JunDewana</p>
   </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">&#8593;</button>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
   <script src="./assets/js/projects-data.js"></script>
