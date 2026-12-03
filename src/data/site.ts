@@ -162,6 +162,7 @@ export const racikShot = {
 };
 
 export const now = [
+  { term: "Looking for", text: "AI engineering roles" },
   { term: "Now", text: "AI Engineer, PT Tradco Energi Indonesia" },
   { term: "Before", text: "Research assistant, BRIN NLP group" },
   { term: "Degree", text: "Computer Engineering, UPI 2026" },
@@ -170,6 +171,7 @@ export const now = [
 export const portrait = {
   src: "assets/images/arjun-970.jpg",
   small: "assets/images/arjun-485.jpg",
+  pixel: "assets/images/arjun-pixel.png",
   alt: "Muhamad Arjun Dewana, in glasses and a white shirt",
 };
 

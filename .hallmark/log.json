@@ -1,6 +1,37 @@
 [
  {
   "mode": "redesign",
+  "depth": "restyle",
+  "scope": "page",
+  "shape": "Workbench",
+  "theme": "brand pixel + arcade borrowings",
+  "axes": "dark/pixel/warm",
+  "hero": "Banner",
+  "nav": "slab",
+  "footer": "letter close",
+  "imagery": "pixel portrait with photo toggle, Racik screenshot, pixel computer",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "workbench/banner/slab/letter/pixel/two-player",
+  "sections": [
+   "hero two-player figures",
+   "case 200 and tiers",
+   "screenshot and steps band",
+   "rows with pixel portrait",
+   "index cursor row",
+   "table",
+   "rows and list",
+   "tan field close"
+  ],
+  "signature": "0.99 vs 0.20 as player one vs player two at the height of its score",
+  "waived": [
+   "44c"
+  ],
+  "prompt": "portfolio of an AI engineer, pixel identity",
+  "date": "2026-12-03"
+ },
+ {
+  "mode": "redesign",
   "depth": "full",
   "scope": "page",
   "shape": "Workbench",

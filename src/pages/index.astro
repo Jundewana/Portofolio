@@ -18,7 +18,7 @@ const kinds = ["AI", "Software", "Embedded"] as const;
 
   <header class="nav">
     <div class="container nav__row">
-      <a class="nav__mark" href={base} aria-label="Arjun Dewana, home">Arjun Dewana</a>
+      <a class="nav__mark" href={base} aria-label="JunDewana, home">JunDewana</a>
       <nav aria-label="Sections">
         <ul class="nav__links">
           <li><a href="#thesis">Thesis</a></li>
@@ -41,14 +41,6 @@ const kinds = ["AI", "Software", "Embedded"] as const;
             <a class="btn btn--primary" href={`mailto:${person.email}`}>Email me</a>
             <a class="btn btn--secondary" href={`${base}${person.cv}`} download>Download CV</a>
           </div>
-          <dl class="status">
-            {now.map((n) => (
-              <div>
-                <dt>{n.term}</dt>
-                <dd>{n.text}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         <figure class="specimen" aria-labelledby="specimen-cap">
@@ -59,9 +51,17 @@ const kinds = ["AI", "Software", "Embedded"] as const;
             <span class="specimen__guide specimen__guide--base" aria-hidden="true"><span>0</span></span>
           </div>
           <figcaption id="specimen-cap">
-            Context recall on shipping-law questions, GraphRAG in blue against naive RAG in grey. Each figure is set at the height of its score.
+            Context recall on shipping-law questions. Player one, GraphRAG, in tan; player two, naive RAG, in blue. Each figure is set at the height of its score.
           </figcaption>
         </figure>
+        <dl class="status">
+          {now.map((n) => (
+            <div>
+              <dt>{n.term}</dt>
+              <dd>{n.text}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
 
@@ -131,21 +131,26 @@ const kinds = ["AI", "Software", "Embedded"] as const;
           </ol>
         </div>
 
-        <p class="repo-links"><a href={racik.repo}>Racik Reels on GitHub, MIT licence</a></p>
+        <p class="repo-links"><a href={racik.repo}>Racik Reels on GitHub</a></p>
       </div>
     </section>
 
     <section class="cv" id="experience" aria-labelledby="exp-title">
       <div class="container cv__grid">
         <div class="cv__head">
-          <figure class="portrait" data-slot="portrait" data-alt="A portrait of Arjun">
+          <figure class="portrait">
             <img
-              src={`${base}${portrait.src}`}
+              class="portrait__px" src={`${base}${portrait.pixel}`}
+              width="61" height="81" alt={portrait.alt} loading="lazy" decoding="async"
+            />
+            <img
+              class="portrait__sharp" src={`${base}${portrait.small}`}
               srcset={`${base}${portrait.small} 485w, ${base}${portrait.src} 970w`}
               sizes="(min-width: 60rem) 30vw, 90vw"
-              width="970" height="1296" alt={portrait.alt} loading="lazy" decoding="async"
+              width="970" height="1296" alt="" loading="lazy" decoding="async"
             />
           </figure>
+          <button class="portrait__toggle" type="button" aria-pressed="false">Show the photo</button>
           <h2 id="exp-title">From embedded systems to language models</h2>
           <p class="lead">Computer engineer from Garut. Arduino and Raspberry Pi first, then a year in BRIN’s NLP group.</p>
         </div>
@@ -293,6 +298,14 @@ const kinds = ["AI", "Software", "Embedded"] as const;
   </footer>
 
   <script>
+    const toggle = document.querySelector<HTMLButtonElement>(".portrait__toggle");
+    toggle?.addEventListener("click", () => {
+      const on = toggle.getAttribute("aria-pressed") !== "true";
+      toggle.setAttribute("aria-pressed", String(on));
+      toggle.textContent = on ? "Back to pixels" : "Show the photo";
+      document.querySelector(".portrait")?.classList.toggle("is-sharp", on);
+    });
+
     const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
     const items = document.querySelectorAll<HTMLElement>(".item");
     buttons.forEach((btn) => {
