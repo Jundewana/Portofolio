@@ -1,0 +1,306 @@
+---
+import Base from "../layouts/Base.astro";
+import {
+  person, links, recall, thesis, racik, dalang, experience,
+  projects, publications, skills, certificates, certificateGroups, portrait, racikShot, now,
+} from "../data/site";
+
+const base = import.meta.env.BASE_URL;
+const hero = recall[0];
+const kinds = ["AI", "Software", "Embedded"] as const;
+---
+
+<Base
+  title="Muhamad Arjun Dewana, AI engineer"
+  description="Muhamad Arjun Dewana builds language-model systems for Indonesian text: GraphRAG legal QA, published research, and AI agents for business workflows."
+>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__row">
+      <a class="nav__mark" href={base} aria-label="Arjun Dewana, home">Arjun Dewana</a>
+      <nav aria-label="Sections">
+        <ul class="nav__links">
+          <li><a href="#thesis">Thesis</a></li>
+          <li><a href="#racik">Agents</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#papers">Papers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-title">Muhamad Arjun Dewana</h1>
+          <p class="lead">I build language-model systems that read Indonesian law and run business workflows.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href={`mailto:${person.email}`}>Email me</a>
+            <a class="btn btn--secondary" href={`${base}${person.cv}`} download>Download CV</a>
+          </div>
+          <dl class="status">
+            {now.map((n) => (
+              <div>
+                <dt>{n.term}</dt>
+                <dd>{n.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <figure class="specimen" aria-labelledby="specimen-cap">
+          <div class="specimen__set" role="img" aria-label={`Context recall ${hero.graph} for GraphRAG against ${hero.naive} for naive RAG, each figure set at a size proportional to its value`}>
+            <span class="specimen__guide specimen__guide--top" aria-hidden="true"><span>1.00</span></span>
+            <span class="specimen__fig specimen__fig--high" style={`--v:${hero.graph}`}>{hero.graph.toFixed(2)}</span>
+            <span class="specimen__fig specimen__fig--low" style={`--v:${hero.naive}`}>{hero.naive.toFixed(2)}</span>
+            <span class="specimen__guide specimen__guide--base" aria-hidden="true"><span>0</span></span>
+          </div>
+          <figcaption id="specimen-cap">
+            Context recall on shipping-law questions, GraphRAG in blue against naive RAG in grey. Each figure is set at the height of its score.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case" id="thesis" aria-labelledby="thesis-title">
+      <div class="container">
+        <div class="head head--split">
+          <h2 id="thesis-title">Legal questions that span several regulations</h2>
+          <p class="lead">My thesis at UPI, built with BRIN. A graph per regulation beat plain vector search on every RAGAS metric, and lifted context recall on fisheries law from 0.43 to 0.94.</p>
+        </div>
+
+        <div class="dataset">
+          <p class="dataset__count">
+            <span class="dataset__num">{thesis.pairs}</span>
+            <span class="dataset__what">scenario questions, written from Indonesian Supreme Court decisions</span>
+          </p>
+          <ul class="dataset__tiers" aria-label="Question tiers">
+            {thesis.tiers.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+
+        <dl class="facts">
+          {thesis.facts.map((f) => (
+            <div>
+              <dt>{f.term}</dt>
+              <dd>{f.text}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <p class="repo-links">
+          {thesis.repos.map((r) => <a href={r.href}>{r.label}</a>)}
+        </p>
+      </div>
+    </section>
+
+    <section class="racik" id="racik" aria-labelledby="racik-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="racik-title">Raw footage in, a reel out</h2>
+          <p class="lead">Racik Reels, built for PT Tradco Energi Indonesia. The model only plans; code renders and checks. It runs on a laptop without a GPU and passes 236 tests.</p>
+        </div>
+
+        <figure class="shot" data-slot="racik" data-kind="product" data-alt="Racik Reels, ready-to-post screen">
+          <img
+            src={`${base}${racikShot.src}`}
+            width={racikShot.width} height={racikShot.height}
+            alt={racikShot.alt} loading="lazy" decoding="async"
+          />
+        </figure>
+
+        <ol class="steps">
+          {racik.steps.map((s) => (
+            <li>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="dalang">
+          <div class="dalang__head">
+            <h3>Next, Dalang for the whole account</h3>
+            <p>The agent orchestrator around Racik. Private, still in development at Tradco.</p>
+          </div>
+          <ol class="dalang__flow">
+            {dalang.map((d) => <li>{d}</li>)}
+          </ol>
+        </div>
+
+        <p class="repo-links"><a href={racik.repo}>Racik Reels on GitHub, MIT licence</a></p>
+      </div>
+    </section>
+
+    <section class="cv" id="experience" aria-labelledby="exp-title">
+      <div class="container cv__grid">
+        <div class="cv__head">
+          <figure class="portrait" data-slot="portrait" data-alt="A portrait of Arjun">
+            <img
+              src={`${base}${portrait.src}`}
+              srcset={`${base}${portrait.small} 485w, ${base}${portrait.src} 970w`}
+              sizes="(min-width: 60rem) 30vw, 90vw"
+              width="970" height="1296" alt={portrait.alt} loading="lazy" decoding="async"
+            />
+          </figure>
+          <h2 id="exp-title">From embedded systems to language models</h2>
+          <p class="lead">Computer engineer from Garut. Arduino and Raspberry Pi first, then a year in BRIN’s NLP group.</p>
+        </div>
+        <ol class="rows">
+          {experience.map((e) => (
+            <li class="row">
+              <p class="row__when">{e.when}</p>
+              <div class="row__who">
+                <h3>{e.role}</h3>
+                <p>{e.org}, {e.place}</p>
+              </div>
+              <ul class="row__what">
+                {e.points.map((p) => <li>{p}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="index" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="head head--split">
+          <h2 id="work-title">Earlier builds, from microcontrollers to chatbots</h2>
+          <div class="filter" role="group" aria-label="Filter projects">
+            <button type="button" class="filter__btn" aria-pressed="true" data-filter="all">All</button>
+            {kinds.map((k) => (
+              <button type="button" class="filter__btn" aria-pressed="false" data-filter={k}>{k}</button>
+            ))}
+          </div>
+        </div>
+
+        <ul class="index__list">
+          {projects.map((p) => (
+            <li class="item" data-kind={p.kind}>
+              <details>
+                <summary>
+                  <span class="item__year num">{p.year}</span>
+                  <span class="item__name">{p.name}</span>
+                  <span class="item__stack">{p.stack}</span>
+                  <span class="item__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="item__body">
+                  <p>{p.text}</p>
+                  {p.href && <a href={p.href}>Open on {p.where}</a>}
+                </div>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="papers" id="papers" aria-labelledby="papers-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="papers-title">Papers, a thesis and a dataset</h2>
+        </div>
+        <table class="ledger">
+          <thead>
+            <tr><th scope="col">Year</th><th scope="col">Title</th><th scope="col">Where</th></tr>
+          </thead>
+          <tbody>
+            {publications.map((p) => (
+              <tr>
+                <td class="num">{p.year}</td>
+                <th scope="row">{p.title}</th>
+                <td>
+                  <p>{p.venue}</p>
+                  {p.href && <a href={p.href}>{p.where ? `Read on ${p.where}` : "Read the paper"}</a>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="kit" id="skills" aria-labelledby="skills-title">
+      <div class="container kit__grid">
+        <div>
+          <h2 id="skills-title">What I work with</h2>
+          <dl class="kit__list">
+            {skills.map((s) => (
+              <div>
+                <dt>{s.term}</dt>
+                <dd>{s.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="certs">
+          <h3>Six of 75 certificates</h3>
+          <ul class="certs__list">
+            {certificates.map((c) => (
+              <li>
+                <span class="certs__name">{c.name}</span>
+                <span class="certs__meta">{c.issuer}, {c.date}</span>
+              </li>
+            ))}
+          </ul>
+          <details class="certs__all">
+            <summary>Show all 75</summary>
+            {certificateGroups.map((g) => (
+              <div class="certs__group">
+                <h4>{g.group}</h4>
+                <ul class="certs__list">
+                  {g.items.map(([name, issuer, date]) => (
+                    <li>
+                      <span class="certs__name">{name}</span>
+                      <span class="certs__meta">{date ? `${issuer}, ${date}` : issuer}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </details>
+          <a href="https://www.linkedin.com/in/jundewana/details/certifications/">Credentials on LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="close" id="contact" aria-labelledby="contact-title">
+      <div class="container close__grid">
+        <h2 id="contact-title">Hiring for NLP, RAG or agents? Write to me.</h2>
+        <div class="close__reach">
+          <a class="close__email" href={`mailto:${person.email}`}>{person.email}</a>
+          <ul class="close__links">
+            {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            <li><a href={`${base}${person.cv}`} download>CV as PDF</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container foot__row">
+      <p class="foot__sign">
+        <img class="foot__pixel" src={`${base}assets/images/computer-pixel.png`} width="80" height="71" alt="" />
+        Jun, {person.location}.
+      </p>
+      <p>Updated December 2026. Built with Astro, source on <a href="https://github.com/Jundewana/Portofolio">GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+    const items = document.querySelectorAll<HTMLElement>(".item");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        items.forEach((it) => { it.hidden = f !== "all" && it.dataset.kind !== f; });
+      });
+    });
+  </script>
+</Base>

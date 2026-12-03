@@ -1,0 +1,33 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Workbench",
+  "theme": "specimen",
+  "axes": "light/high-contrast-serif/cool",
+  "hero": "Banner",
+  "nav": "slab",
+  "footer": "letter close",
+  "imagery": "none, the work drawn from its own data",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "workbench/banner/slab/letter/specimen/figures",
+  "sections": [
+   "hero specimen figures",
+   "case chart and facts",
+   "steps band",
+   "rows",
+   "index",
+   "table",
+   "rows and list",
+   "ink band close"
+  ],
+  "signature": "context recall 0.99 vs 0.20 set at the height of its score",
+  "waived": [
+   "44c"
+  ],
+  "prompt": "portfolio of an AI engineer and NLP researcher",
+  "date": "2026-12-03"
+ }
+]
