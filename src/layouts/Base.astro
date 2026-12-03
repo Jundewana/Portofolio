@@ -41,10 +41,11 @@ const jsonLd = {
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Handjet:wght@300..700&family=Silkscreen:wght@400;700&family=VT323&display=swap"
     />
-    <script is:inline>document.documentElement.classList.add("js");</script>
+    <script is:inline>document.documentElement.classList.add("js"); try { if (localStorage.getItem("crt") === "off") document.documentElement.classList.add("crt-off"); } catch (e) {}</script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
+    <div class="crt" aria-hidden="true"><span class="crt__roll"></span></div>
     <slot />
   </body>
 </html>

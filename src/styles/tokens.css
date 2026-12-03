@@ -14,7 +14,7 @@
   --color-ink: oklch(90.2% 0.058 108); --color-ink-2: oklch(84% 0.05 106); --color-muted: oklch(72% 0.04 100);
   --color-rule: oklch(36% 0.065 250); --color-rule-2: oklch(50% 0.07 250);
   --color-accent: oklch(75% 0.086 65); --color-accent-ink: oklch(19% 0.044 246); --color-focus: oklch(82% 0.13 75);
-  --color-shade: oklch(11% 0.035 250); --color-scan: oklch(95% 0.03 108 / 0.035);
+  --color-shade: oklch(11% 0.035 250); --color-scan: oklch(95% 0.03 108 / 0.035); --color-scan-bar: oklch(95% 0.03 108 / 0.05); --color-veil: oklch(11% 0.035 250 / 0.07);
   --font-display: "Handjet", "VT323", ui-monospace, monospace; --font-body: "VT323", ui-monospace, monospace;
   --font-outlier: "Silkscreen", "VT323", ui-monospace, monospace;
   --color-p2: oklch(68% 0.13 245); --color-crt-r: oklch(63% 0.22 25); --color-crt-c: oklch(78% 0.13 200);

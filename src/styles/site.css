@@ -24,6 +24,7 @@ a:active { color: var(--color-ink-2); }
 
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-accent); color: var(--color-accent-ink); }
 .skip:focus-visible { top: var(--space-md); }
+section[tabindex="-1"]:focus { outline: none; }
 
 .head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
 .head--split { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; }
@@ -261,7 +262,71 @@ html:not(.js) .filter { display: none; }
   .kit__list > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
 }
 
+/* ---------- the CRT: a dimming flicker and a rolling scan bar, switchable in the nav ---------- */
+.crt { position: fixed; inset: 0; z-index: var(--z-tooltip); pointer-events: none; overflow: hidden; }
+.crt::before { content: ""; position: absolute; inset: 0; background: var(--color-veil); opacity: 0; }
+.crt__roll { position: absolute; left: 0; right: 0; top: 0; height: 18dvh; background: linear-gradient(to bottom, transparent, var(--color-scan-bar), transparent); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .crt::before { animation: crt-flicker 5s steps(1, end) infinite; }
+  .crt__roll { opacity: 1; animation: crt-roll 8s linear infinite; }
+}
+html.crt-off .crt { display: none; }
+html.crt-off body::after { opacity: 0; }
+@keyframes crt-flicker {
+  0%, 100% { opacity: 0; }
+  7% { opacity: 0.6; } 8% { opacity: 0; }
+  31% { opacity: 1; } 32% { opacity: 0.3; } 33% { opacity: 0; }
+  58% { opacity: 0.5; } 59% { opacity: 0; }
+  83% { opacity: 0.8; } 84% { opacity: 0; }
+}
+@keyframes crt-roll {
+  from { transform: translateY(-18dvh); }
+  to { transform: translateY(100dvh); }
+}
+html:not(.js) .crt-toggle { display: none; }
+.crt-toggle { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--space-sm); border: 2px solid var(--color-ink); background: transparent; color: var(--color-ink); font: inherit; font-size: var(--text-sm); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) steps(1, end), color var(--dur-micro) steps(1, end); }
+.nav__links li:has(.crt-toggle) { display: flex; align-items: center; }
+.crt-toggle[aria-pressed="true"] { background: var(--color-ink); color: var(--color-band); }
+.crt-toggle:hover { border-color: var(--color-accent); }
+.crt-toggle:active { transform: translateY(1px); }
+.crt-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.crt-toggle:disabled { opacity: 0.55; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .crt-toggle { display: none; } .crt-toggle:active { transform: none; } }
+
+/* ---------- scroll moments: a dialog-box wipe on heads, a score count, sequences that light in order ---------- */
+/* hidden only once the script has confirmed it will reveal them (html.motion) */
+.motion [data-wipe]:not(.is-in) { clip-path: inset(0 100% 0 0); }
+.motion [data-wipe].is-in { animation: px-wipe 560ms steps(14, end) both; }
+.motion [data-seq] > li { opacity: 0.2; }
+.motion .steps[data-seq] > li { border-top-color: var(--color-rule-2); }
+.motion [data-seq] > li::before { opacity: 0.4; }
+.motion .steps[data-seq].is-in > li { opacity: 1; border-top-color: var(--color-accent); transition: opacity 80ms steps(2, end), border-top-color 80ms steps(2, end); transition-delay: calc(var(--i, 0) * 220ms + 150ms); }
+.motion .steps[data-seq].is-in > li::before { opacity: 1; transition: opacity 80ms steps(2, end); transition-delay: calc(var(--i, 0) * 220ms + 150ms); }
+.motion .dalang__flow[data-seq].is-in > li { animation: chip-on 240ms steps(3, end) both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes px-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes chip-on { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) {
+  .motion [data-wipe], .motion [data-seq] > li, .motion [data-seq] > li::before { clip-path: none; opacity: 1; animation: none; transition: none; }
+  .motion .steps[data-seq] > li { border-top-color: var(--color-accent); }
+}
+
+/* ---------- motion: smooth anchor scroll, and one CRT power-on for the name ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero h1 { animation: crt-on 700ms var(--ease-out) 150ms both; transform-origin: 50% 50%; }
+}
+@keyframes crt-on {
+  0% { opacity: 0; transform: scale(1, 0.02); }
+  30% { opacity: 1; transform: scale(1, 0.02); }
+  55% { opacity: 1; transform: scale(1, 1); }
+  65% { opacity: 0.35; }
+  75% { opacity: 1; }
+  85% { opacity: 0.6; }
+  100% { opacity: 1; transform: scale(1, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 { animation: none; }
   a, .btn, .filter__btn, .item summary, .item__toggle::before, .item__toggle::after, .portrait img, .portrait__toggle { transition: none; }
   .btn:hover, .btn:active { transform: none; }
 }
