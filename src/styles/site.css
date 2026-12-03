@@ -1,19 +1,20 @@
-/* Hallmark · shape: Workbench (draw fe7ee2) · genre: playful · theme: brand (the owner's pixel identity: Handjet and VT323, navy, cream, tan) with Arcade borrowings (Silkscreen figures, one RGB-split line, two players, the cursor row, press physics) · redesign: restyle
- * hero: Banner · nav: slab · footer: letter close · imagery: the owner's portrait pixelated with a toggle to the photo, one Racik Reels screenshot (product), the pixel computer from the old site · signature: context recall 0.99 against 0.20 as player one against player two, each figure set at the height of its score
+/* Hallmark · shape: Workbench (draw fe7ee2) · genre: playful · theme: brand (the owner's pixel identity: Handjet heads, VT323 labels, Pixelify Sans prose, navy, cream, tan) with Arcade borrowings (Silkscreen figures, one RGB-split line, two players, the cursor row, press physics) · redesign: restyle
+ * hero: Banner · nav: slab · footer: letter close · imagery: the owner's portrait as a navy-tan ordered dither with a toggle to the photo, one Racik Reels screenshot (product), the pixel computer from the old site · signature: context recall 0.99 against 0.20 as player one against player two, each figure set at the height of its score
  * job: hire · axes: dark/pixel/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, pixel edges tempt everywhere; kept to controls, the screenshot, the portrait and the Dalang chips */
 /* Hallmark · waive 44c · hero: Banner ends near 560px so the thesis case starts above the fold · on this portfolio the GraphRAG evidence is the reason to scroll */
+/* Hallmark · waive 37 · four families, Silkscreen only on figures of 40px and up and VT323 only on labels and controls · VT323 is the owner's old site voice and Pixelify Sans keeps the long prose pixel and readable */
 /* Hallmark · dismissed 23 · the tan 0.99 is player one's score and the hero's one signal; it alone carries the 0.7% past five at 1280 */
 @import url("./tokens.css");
 @import url("./base.css");
 
 /* ---------- shared ---------- */
 html, body { overflow-x: clip; }
-body { font-size: var(--text-md); }
+body { font-size: var(--text-md); font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
 body::after { content: ""; position: fixed; inset: 0; z-index: var(--z-tooltip); pointer-events: none; background: repeating-linear-gradient(to bottom, var(--color-scan) 0 1px, transparent 1px 3px); }
 h1, h2, h3 { overflow-wrap: break-word; min-width: 0; line-height: 0.95; }
 h3 { line-height: 1; }
-p, li, dd { line-height: 1.3; }
+p, li, dd { line-height: 1.5; }
 
 a { text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.2em; transition: color var(--dur-short) var(--ease-out); }
 a:hover { color: var(--color-accent); }
@@ -47,7 +48,7 @@ section[tabindex="-1"]:focus { outline: none; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-top: var(--space-xs); }
 
 /* ---------- nav: slab ---------- */
-.nav { background: var(--color-band); color: var(--color-ink); border-bottom: var(--px) solid var(--color-shade); }
+.nav { background: var(--color-paper-2); color: var(--color-ink); border-bottom: var(--px) solid var(--color-shade); }
 .nav__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 64px; }
 .nav__mark { font: 600 2rem/1 var(--font-display); letter-spacing: var(--tracking-display); text-decoration: none; white-space: nowrap; }
 .nav__mark:hover { color: var(--color-ink); }
@@ -63,8 +64,8 @@ section[tabindex="-1"]:focus { outline: none; }
 .status { grid-area: status; align-self: start; }
 .hero__text { display: grid; gap: var(--space-lg); }
 .hero h1 { max-width: 11ch; font-size: var(--text-display); line-height: 0.88; text-shadow: 2px 0 0 var(--color-crt-r), -2px 0 0 var(--color-crt-c); }
-.hero .lead { max-width: 34ch; line-height: 1.3; }
-.lead { line-height: 1.3; }
+.hero .lead { max-width: 38ch; line-height: 1.45; }
+.lead { line-height: 1.45; }
 .status { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-md); margin: 0; padding-top: var(--space-lg); border-top: 2px dashed var(--color-rule-2); }
 .status > div { padding-inline: var(--space-lg); border-left: 2px dashed var(--color-rule-2); }
 .status > div:nth-child(odd) { padding-left: 0; border-left: 0; }
@@ -124,7 +125,7 @@ section[tabindex="-1"]:focus { outline: none; }
 .cv { padding-block: var(--section-gap-l) var(--section-gap); }
 .cv__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
 .cv__head { grid-column: 1 / span 4; display: grid; gap: var(--space-lg); align-content: start; position: sticky; top: var(--space-2xl); align-self: start; }
-.portrait { --edge: var(--color-ink); position: relative; aspect-ratio: 61 / 81; margin: var(--px); background: var(--color-paper-2); box-shadow: 0 calc(-1 * var(--px)) 0 0 var(--edge), 0 var(--px) 0 0 var(--edge), calc(-1 * var(--px)) 0 0 0 var(--edge), var(--px) 0 0 0 var(--edge), calc(var(--px) * 3) calc(var(--px) * 3) 0 var(--px) var(--color-shade); }
+.portrait { --edge: var(--color-ink); position: relative; aspect-ratio: 3 / 4; margin: var(--px); background: var(--color-paper-2); box-shadow: 0 calc(-1 * var(--px)) 0 0 var(--edge), 0 var(--px) 0 0 var(--edge), calc(-1 * var(--px)) 0 0 0 var(--edge), var(--px) 0 0 0 var(--edge), calc(var(--px) * 3) calc(var(--px) * 3) 0 var(--px) var(--color-shade); }
 .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity var(--dur-short) steps(3, end); }
 .portrait__px { image-rendering: pixelated; }
 .portrait__sharp { opacity: 0; }
@@ -262,6 +263,13 @@ html:not(.js) .filter { display: none; }
   .kit__list > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
 }
 
+/* ---------- type roles: Pixelify Sans carries prose; VT323 carries labels, dates, meta and controls ---------- */
+.nav__links a, .btn, .filter__btn, .crt-toggle, .portrait__toggle, .certs__all > summary, .close__links a, .repo-links a, .item__body a, .ledger td:last-child a, .skip { font-family: var(--font-pixel); font-size: var(--text-control); line-height: 1; }
+.status dt, .status dd, .row__when, .item__year, .item__stack, .facts dt, .kit__list dt, .certs__meta, .ledger thead th, .ledger td:first-child, .specimen figcaption, .specimen__guide > span, .dalang__flow li, .foot__row, .certs__group h4 { font-family: var(--font-pixel); font-size: var(--text-meta); line-height: 1.2; }
+.status dd { font-size: var(--text-control); }
+.ledger td:last-child { font-size: var(--text-sm); }
+.dataset__what { font-size: var(--text-lead); line-height: 1.4; }
+
 /* ---------- the CRT: a dimming flicker and a rolling scan bar, switchable in the nav ---------- */
 .crt { position: fixed; inset: 0; z-index: var(--z-tooltip); pointer-events: none; overflow: hidden; }
 .crt::before { content: ""; position: absolute; inset: 0; background: var(--color-veil); opacity: 0; }
@@ -286,7 +294,7 @@ html.crt-off body::after { opacity: 0; }
 html:not(.js) .crt-toggle { display: none; }
 .crt-toggle { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--space-sm); border: 2px solid var(--color-ink); background: transparent; color: var(--color-ink); font: inherit; font-size: var(--text-sm); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) steps(1, end), color var(--dur-micro) steps(1, end); }
 .nav__links li:has(.crt-toggle) { display: flex; align-items: center; }
-.crt-toggle[aria-pressed="true"] { background: var(--color-ink); color: var(--color-band); }
+.crt-toggle[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper-2); }
 .crt-toggle:hover { border-color: var(--color-accent); }
 .crt-toggle:active { transform: translateY(1px); }
 .crt-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }

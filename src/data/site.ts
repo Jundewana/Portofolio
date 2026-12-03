@@ -171,7 +171,7 @@ export const now = [
 export const portrait = {
   src: "assets/images/arjun-970.jpg",
   small: "assets/images/arjun-485.jpg",
-  pixel: "assets/images/arjun-pixel.png",
+  pixel: "assets/images/arjun-dither.png",
   alt: "Muhamad Arjun Dewana, in glasses and a white shirt",
 };
 
